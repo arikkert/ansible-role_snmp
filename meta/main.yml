@@ -1,7 +1,8 @@
 #SPDX-License-Identifier: MIT-0
 galaxy_info:
   author: Andre Rikkert de Koe
-  description: Install and configure net-snmp server
+  role_name: snmp
+  description: Install and configure and run net-snmp server
   company: ARK-ICT
   namespace: arikkert
 
