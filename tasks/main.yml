@@ -41,3 +41,22 @@
     name: "{{ snmp_service }}"
     state: started
     enabled: true
+
+- name: RedHat
+  when: ansible_facts['os_family'] == 'RedHat'
+  block:
+    - name: Ensure status firewalld is registered
+      ansible.builtin.command: systemctl status firewalld
+      register: firewalld_status
+      changed_when: false
+      failed_when: false
+      check_mode: false
+    - name: Ensure when firewalld already running it is immediately configured to allow snmp requests
+      ansible.posix.firewalld:
+        state: enabled
+        port: "{{ item }}"
+        immediate: true
+        permanent: true
+      loop:
+        - 161/udp
+      when: firewalld_status.rc == 0

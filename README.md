@@ -3,6 +3,8 @@ arikkert.snmp
 
 Install and configure and run net-snmp service on a RHEL/Debian compatible host
 
+Supports firewalld on RedHat family distros
+
 Requirements
 ------------
 
