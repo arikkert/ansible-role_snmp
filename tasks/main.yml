@@ -1,0 +1,43 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for ansible-role_snmp
+
+- name: Ensure package is installed
+  ansible.builtin.package:
+    name: "{{ snmp_package }}"
+
+- name: Ensure confd dir exists
+  ansible.builtin.file:
+    path: "{{ snmp_config_dropin_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Ensure conf files are present
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ snmp_config_dropin_dir }}/{{ item }}"
+    mode: "0600"
+  loop:
+    - 01_listen.conf
+    - 02_access.conf
+  notify: Restart service
+
+- name: Ensure snmpd.conf is backed up if backup doesn't exist
+  ansible.builtin.command:
+    cmd: cp {{ snmp_config_dir }}/snmpd.conf {{ snmp_config_dir }}/snmpd.conf.bak
+    creates: "{{ snmp_config_dir }}/snmpd.conf.bak"
+
+- name: Ensure snmpd.conf exists
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ snmp_config_dir }}/{{ item }}"
+    mode: "0600"
+  loop:
+    - snmpd.conf
+  notify: Restart service
+
+- name: Ensure net-snmp running
+  ansible.builtin.service:
+    name: "{{ snmp_service }}"
+    state: started
+    enabled: true
