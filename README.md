@@ -18,7 +18,7 @@ Role Variables
 - *snmp_package*: package name on target OS (as defined in role)
 - *snmp_rocommunity*: snmp v2 user for readonly access (no defined in this role, set it yourself typically as hostvar/groupvar)
 - *snmp_port*: port as defined in /etc/services
-- *snmp_protocol*: port as defined in /etc/services
+- *snmp_protocol*: protocol as defined in /etc/services
 
 Dependencies
 ------------
