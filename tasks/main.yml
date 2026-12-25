@@ -58,5 +58,5 @@
         immediate: true
         permanent: true
       loop:
-        - 161/udp
+        - "{{ snmp_port }}/{{ snmp_protocol }}"
       when: firewalld_status.rc == 0
